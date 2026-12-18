@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Little Faith Foundation Tracker</title>
+<meta name="theme-color" content="#174c35">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f7f5ef;--card:#fff;--ink:#1f2a37;--mut:#6b7280;--line:#e5e1d6;--pri:#1f4e79;--sp:#2f855a;--spi:#6b46c1;--fin:#b7791f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181d;--card:#1d242c;--ink:#eef1f4;--mut:#9aa5b1;--line:#2b343e;--pri:#6aa9e0;--sp:#68d391;--spi:#b794f4;--fin:#f6c453;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14181d;--card:#1d242c;--ink:#eef1f4;--mut:#9aa5b1;--line:#2b343e;--pri:#6aa9e0;--sp:#68d391;--spi:#b794f4;--fin:#f6c453;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}body{background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;padding-bottom:78px}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:13px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20}header h1{font-size:18px;margin:0;font-weight:750;letter-spacing:-.3px}header small{display:block;color:var(--mut);font-size:12px} .brandmark{width:40px;height:40px;border-radius:12px;background:#e8edf4;color:#1f4e79;display:grid;place-items:center;font-size:22px;flex:none} .headcopy{min-width:0}.headright{margin-left:auto;font-size:12px;color:var(--mut);white-space:nowrap}
+#workspace{display:flex;max-width:1440px;margin:0 auto;min-height:calc(100vh - 68px)}#side{width:230px;flex:none;padding:20px 12px;border-right:1px solid var(--line);background:var(--card)}#side .navlabel{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--mut);padding:6px 12px 10px;font-weight:700}#side button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;color:var(--mut);padding:10px 12px;margin:3px 0;border-radius:10px;font-size:14px;font-weight:600}#side button.on{background:#eaf0f7;color:#1f4e79}#side button .ni{width:22px;text-align:center;font-size:17px}#content{min-width:0;flex:1;padding:18px 24px 40px}main{padding:0;max-width:100%;margin:0 auto}#app{max-width:1000px;margin:0 auto}.pageintro{margin:4px 0 16px}.pageintro h2{margin:0;font-size:24px;letter-spacing:-.5px}.pageintro p{margin:3px 0;color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;margin:12px 0;box-shadow:0 2px 8px rgba(25,55,35,.035)}h3{margin:0 0 9px;font-size:16px;font-weight:700}label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}label.chk{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px;margin:7px 0}input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}input[type=checkbox]{width:20px;height:20px;flex:none}button{font:inherit;font-weight:650;border:0;border-radius:10px;padding:11px 16px;background:var(--pri);color:#fff;margin-top:12px;width:100%;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #83c79c;outline-offset:2px}button.sm{width:auto;padding:7px 11px;margin:0;font-size:13px;background:transparent;color:var(--mut);border:1px solid var(--line)}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.mut{color:var(--mut);font-size:13px}.pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:12px;border:1px solid currentColor}.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:7px 0}.bar i{display:block;height:100%;border-radius:99px}.stat{display:flex;gap:22px;margin-top:8px;flex-wrap:wrap}.pg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.pg-kpi{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:13px}.pg-kpi b{font-size:25px;display:block;line-height:1.2}.pg-row{margin:12px 0}.pg-row .row{font-size:13px}.pg-bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px}.pg-bar i{height:100%;display:block;border-radius:99px}.pg-sub{font-size:12px;color:var(--mut)}.pg-section{margin-top:18px}.pg-team{border-left:4px solid var(--sp)}.stat b{font-size:23px;display:block;letter-spacing:-.5px}
+#nav{display:none}#st{font-size:12px;color:var(--mut);text-align:center;margin:8px auto;max-width:1000px;padding:0 14px}.menu-extra{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+@media(max-width:760px){body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}header{padding:10px 14px}.brandmark{width:36px;height:36px}header h1{font-size:16px}.headright{font-size:11px}#workspace{display:block;min-height:0}#side{display:none}#content{padding:12px 12px 24px}#app{max-width:100%}.pageintro h2{font-size:21px}.card{padding:14px;margin:10px 0}#nav{position:fixed;left:0;right:0;bottom:0;display:flex;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:5px 3px calc(5px + env(safe-area-inset-bottom,0px));gap:2px;box-shadow:0 -4px 16px rgba(0,0,0,.05)}#nav button{flex:1;min-width:0;margin:0;border-radius:9px;background:transparent;color:var(--mut);padding:7px 1px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px}#nav button .ni{font-size:18px;line-height:1.2}#nav button.on{color:var(--pri);background:#eaf0f7}#nav button.more{font-weight:700}#nav .moremenu{position:absolute;right:8px;bottom:calc(100% + 8px);width:210px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 8px 30px rgba(0,0,0,.16)}#nav .moremenu button{display:flex;flex-direction:row;justify-content:flex-start;font-size:13px;padding:10px;width:100%;gap:10px}#nav .moremenu button .ni{font-size:16px} .stat{gap:15px}}
+@media print{#nav,#side,header,#st,.noprint{display:none!important}body{background:#fff;color:#000;padding:0}#workspace{display:block}#content{padding:0}.card{border:0;background:#fff;box-shadow:none}.mut{color:#333}}
+</style></head>
+<body>
+<header><div class="brandmark" aria-hidden="true">✝</div><div class="headcopy"><h1>Little Faith Foundation</h1><small>Youth Development Management</small></div><div class="headright">Mategula · Zomba</div></header>
+<div id="workspace"><aside id="side" aria-label="Main navigation"></aside><section id="content"><main id="app"></main><div id="st"></div></section></div>
+<nav id="nav" aria-label="Mobile navigation"></nav>
+<script>
+const CATS={sports:{n:'Sports & Health',c:'var(--sp)',i:'⚽'},spiritual:{n:'Spiritual Health',c:'var(--spi)',i:'✝️'},financial:{n:'Financial Development',c:'var(--fin)',i:'💼'}};
+const SCORES=['1 – Needs support','2 – Developing','3 – Good','4 – Very good','5 – Excellent'];
+const today=()=>new Date().toISOString().slice(0,10);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={youth:[],acts:[],evals:[]},view='home',sel=null,ref=null;
+let F={cat:'sports',team:'Netball',date:today(),title:'',notes:'',att:new Set(),all:true,kind:'Training',result:'',story:'',scripture:''};
+let Y={name:'',dob:'',team:'Other / programme member'};
+let E={yid:'',cat:'sports',score:'3',note:'',date:today()};
+const Gf={cat:'sports',text:''},R={m:today().slice(0,7)};
+const Bf={name:'',status:'Idea'},Cf={amount:'',note:''};
+let ED=null;const Ef={name:'',dob:'',team:''};
+const Kf={text:'',err:''};
+const Iv={item:'',amount:'',cat:'sports',date:today(),err:''};
+let AQ='',YQ='';
+const IV=()=>S.inv||(S.inv=[]);
+let EA=null;const Ea={title:'',date:'',notes:'',att:new Set(),err:''};
+const O={F,Y,E,G:Gf,B:Bf,C:Cf,D:Ef,K:Kf,I:Iv,H:Ea};
+function attPct(y){let n=0,t=0;Object.keys(CATS).forEach(k=>{const r=att(y,k);n+=r.n;t+=r.t});return t?Math.round(100*n/t)+'%':'-'}
+const nk=s=>String(s).trim().replace(/\s+/g,' ').toLowerCase();
+function prog(y){const r=Object.keys(CATS).map(k=>analyse(y,k)).filter(x=>x.level!==null).map(x=>x.score);let s;if(r.length)s=Math.round(mean(r));else{let n=0,t=0;Object.keys(CATS).forEach(k=>{const q=att(y,k);n+=q.n;t+=q.t});s=t?Math.round(100*n/t):0}return{s,l:s>=80?0:s>=60?1:s>=40?2:3}}
+function ranking(){
+  const l=S.youth.map(y=>({y,p:prog(y)})).sort((a,b)=>b.p.s-a.p.s||(+b.y.verses||0)-(+a.y.verses||0)||a.y.name.localeCompare(b.y.name));
+  return `<div class=card><h3>Members by progress</h3><input data-q=yth placeholder="Search a name" autocomplete=off value="${esc(YQ)}" style="margin-bottom:6px">${l.map((x,i)=>`<div class=row data-a=openY data-id="${x.y.id}" data-nm="${esc(nk(x.y.name))}" style="padding:8px 0;border-top:1px solid var(--line);${YQ&&!match(x.y.name,YQ)?'display:none':''}"><span>${i+1}. ${esc(x.y.name)}</span><span class=pill style="color:${LC[x.p.l]}">${x.p.s} \u00b7 ${LV[x.p.l]}</span></div>`).join('')||'<div class=mut>Add youth to see the ranking.</div>'}<div class=mut style="margin-top:8px">Ranked by average programme score. Until 3 activities are logged, by attendance.</div></div>`;
+}
+function confirm(){return !!window.__okd}
+function ask(msg,fn){
+  const d=document.createElement('div');
+  d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:99;padding:20px';
+  d.innerHTML=`<div class=card style="max-width:340px;width:100%"><h3>${esc(msg)}</h3><div class=mut>This cannot be undone.</div><button data-x=yes style="background:#c53030">Yes, continue</button><button data-x=no style="background:var(--line);color:var(--ink)">Cancel</button></div>`;
+  d.addEventListener('click',e=>{const x=e.target.dataset&&e.target.dataset.x;if(x||e.target===d){d.remove();if(x==='yes')fn()}});
+  document.body.appendChild(d);
+}
+const Fp=[];
+function thumbs(ids,aid){return ids.length?`<div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0">${ids.map(id=>`<img src="${psrc(id)}" data-pid="${esc(id)}" alt="Activity photo" loading=lazy data-a=viewPh data-id="${esc(id)}" data-act="${esc(aid)}" style="width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--line)">`).join('')}</div>`:''}
+function shrink(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const s=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(),'image/jpeg',0.8)};i.onerror=()=>rej();i.src=u})}
+async function addPhotos(files,aid){
+  let as=null;try{as=window.claude&&await window.claude.use('assets')}catch(e){}
+  if(!as){st('Photo upload is not available for your account here.');return}
+  st('Uploading photo...');let n=0;
+  for(const f of files){
+    try{let b;try{b=await shrink(f)}catch(e){b=f}
+      const r=await as.upload(b);
+      if(aid){const a=S.acts.find(x=>x.id===aid);if(a){(a.photos=a.photos||[]).push(r.id);n++}}else{Fp.push(r.id);n++}
+    }catch(e){st('Could not upload a photo.')}
+  }
+  if(aid&&n)persist();
+  render();if(n)st(n+(n==1?' photo added':' photos added'));
+}
+function showPhoto(id,aid){
+  const d=document.createElement('div');
+  d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99;padding:16px;gap:12px';
+  d.innerHTML=`<img src="${psrc(id)}" style="max-width:100%;max-height:70vh;border-radius:10px"><div style="display:flex;gap:10px;width:100%;max-width:340px"><button data-x=no style="background:var(--line);color:var(--ink);margin:0">Close</button><button data-x=del style="background:#c53030;margin:0">Remove photo</button></div>`;
+  d.addEventListener('click',e=>{const x=e.target.dataset&&e.target.dataset.x;if(x==='del'){d.remove();ask('Remove this photo?',()=>dropPhoto(id,aid))}else if(x||e.target===d)d.remove()});
+  document.body.appendChild(d);
+}
+function dropPhoto(id,aid){
+  if(aid==='new'){const i=Fp.indexOf(id);if(i>=0)Fp.splice(i,1)}
+  else{const a=S.acts.find(x=>x.id===aid);if(a)a.photos=(a.photos||[]).filter(p=>p!==id)}
+  persist();render();
+  try{if(id.startsWith('p_')){DB&&DB.doc('photos/'+id).delete().catch(()=>{})}else window.claude.use('assets').then(as=>as&&as.delete(id)).catch(()=>{})}catch(e){}
+}
+let DB=null;const PIC={},PM={t:'',err:false};
+const BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+function psrc(id){return id.startsWith('p_')?(PIC[id]||BLANK):'/_blob/'+id}
+function pmsg(){return PM.t?`<div class=card style="border-left:5px solid ${PM.err?'#c53030':'var(--sp)'}">${esc(PM.t)}</div>`:''}
+function loadPics(){
+  if(!DB||!document.querySelectorAll)return;
+  document.querySelectorAll('img[data-pid^="p_"]').forEach(im=>{
+    const id=im.getAttribute('data-pid');
+    if(PIC[id]){im.src=PIC[id];return}
+    if(PIC['?'+id])return;PIC['?'+id]=1;
+    DB.doc('photos/'+id).get().then(s=>{if(s.exists){PIC[id]=s.data().d;document.querySelectorAll('img[data-pid="'+id+'"]').forEach(x=>x.src=PIC[id])}}).catch(()=>{PIC['?'+id]=0});
+  });
+}
+function dataShrink(f,max,q){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q))};i.onerror=()=>rej(new Error('image_unreadable'));i.src=u})}
+async function saveDbPhoto(f){
+  if(!DB)throw new Error('not_connected');
+  let d='';for(const [m,q] of [[800,.65],[640,.55],[480,.5]]){d=await dataShrink(f,m,q);if(d.length<200000)break}
+  if(d.length>=230000)throw new Error('image_too_big');
+  const id='p_'+uid()+uid();
+  await DB.doc('photos/'+id).set({d});PIC[id]=d;return id;
+}
+async function addPhotos2(files,aid){
+  let as=null;try{as=window.claude&&await window.claude.use('assets')}catch(e){}
+  let n=0,msg='';
+  PM.t='Uploading '+files.length+(files.length==1?' photo...':' photos...');PM.err=false;render();
+  for(const f of files){
+    let id=null;
+    if(as){try{let b;try{b=await shrink(f)}catch(e){b=f}id=(await as.upload(b)).id}catch(e){msg='Upload: '+((e&&(e.code||e.message))||'failed')+'. '}}
+    if(!id){try{id=await saveDbPhoto(f)}catch(e){msg+='Backup save: '+((e&&(e.code||e.message))||'failed')+'.'}}
+    if(id){if(aid){const a=S.acts.find(x=>x.id===aid);if(a)(a.photos=a.photos||[]).push(id)}else Fp.push(id);n++}
+  }
+  if(aid&&n)persist();
+  PM.t=n?n+(n==1?' photo added.':' photos added.'):'Could not add the photo. '+msg;PM.err=!n;render();
+}
+function pick(t){const fl=[...(t.files||[])];if(!fl.length)return;t.value='';addPhotos2(fl,t.dataset.ph||'')}
+document.addEventListener('change',e=>{if(e.target&&e.target.type==='file')pick(e.target)});
+function photoBtns(aid){
+  const hid='position:absolute;width:1px;height:1px;opacity:0;overflow:hidden';
+  const b='position:relative;flex:1;margin:0;text-align:center;padding:11px 8px;border-radius:10px;background:var(--pri);color:#fff;font-weight:600;font-size:14px;overflow:hidden';
+  return `<div style="display:flex;gap:8px;margin:6px 0"><label style="${b}">\ud83d\udcf7 Take photo<input type=file accept="image/*" capture="environment" data-ph="${aid}" style="${hid}"></label><label style="${b}">\ud83d\uddbc\ufe0f From phone<input type=file accept="image/*" multiple data-ph="${aid}" style="${hid}"></label></div>${aid===''?'<div class=mut style="font-size:12px">If nothing happens, open this page in Chrome or Safari instead of inside another app.</div>':''}`;
+}
+let MODE='loading';
+function modeBanner(){return MODE==='local'?`<div class=card style="border-left:5px solid #c53030"><b>Not connected to shared storage</b><div class=mut>Your records are saved in this browser on this device. Use Backup & restore regularly. Data is not yet synchronised between devices.</div><button class=sm data-a=tab data-id=bk style="margin-top:8px">Backup and restore</button></div>`:''}
+function bk(){
+  return `<div class=card><h3>Backup and restore</h3><div class=mut>Storage in this window: ${MODE==='shared'?'shared, saved online':'this device only'}. Photos are not included in the backup text.</div><label>Your data (copy this text and keep it safe)</label><textarea id=bkout rows=5 readonly>${esc(JSON.stringify(S))}</textarea><button data-a=bkcopy>Copy backup</button></div><div class=card><h3>Restore from a backup</h3><div class=mut>Paste a backup below. It replaces the data on this screen.</div><textarea data-o=K data-f=text rows=5 placeholder="Paste backup text here">${esc(Kf.text)}</textarea>${Kf.err?`<div class=err style="color:#c53030;font-size:14px;margin-top:4px">${esc(Kf.err)}</div>`:''}<button data-a=bkrestore>Restore data</button></div>`;
+}
+function invCard(){
+  const l=[...IV()].sort(byDate),tot=k=>IV().filter(x=>x.cat===k).reduce((s,x)=>s+(+x.amount||0),0);
+  return `<div class=card><h3>Investments (${fmtK(IV().reduce((s,x)=>s+(+x.amount||0),0))})</h3>${Object.entries(CATS).map(([k,v])=>`<div class=row><span class=mut>${v.i} ${v.n}</span><b>${fmtK(tot(k))}</b></div>`).join('')}${l.map(x=>`<div class=row style="padding:6px 0;border-top:1px solid var(--line)"><div><b>${esc(x.item)}</b><div class=mut>${x.date} \u00b7 ${CATS[x.cat].n} \u00b7 ${fmtK(x.amount)}</div></div><button class=sm data-a=delInv data-id="${x.id}">Delete</button></div>`).join('')}<label>What was invested in</label><input data-o=I data-f=item value="${esc(Iv.item)}" placeholder="e.g. football kits, Bibles, sewing machine"><label>Amount (MWK)</label><input type=number data-o=I data-f=amount value="${esc(Iv.amount)}"><label>Programme</label><select data-o=I data-f=cat>${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${Iv.cat==k?'selected':''}>${v.n}</option>`).join('')}</select><label>Date</label><input type=date data-o=I data-f=date value="${Iv.date}">${Iv.err?`<div class=err style="color:#c53030;font-size:14px;margin-top:4px">${esc(Iv.err)}</div>`:''}<button data-a=addInv>Add investment</button></div>`;
+}
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function sim(a,b){a=nk(a);b=nk(b);const f=(x,y)=>{const m=Math.max(x.length,y.length);return m?1-lev(x,y)/m:1};const s=t=>t.split(' ').sort().join(' ');return Math.max(f(a,b),f(s(a),s(b)))}
+function match(name,q){const n=nk(name),k=nk(q);if(!k||n.includes(k))return true;return k.split(' ').every(w=>n.split(' ').some(t=>t.includes(w)||(w.length>=4&&lev(t,w)<=1)))}
+function dupPairs(){const p=[];for(let i=0;i<S.youth.length;i++)for(let j=i+1;j<S.youth.length;j++){const s=sim(S.youth[i].name,S.youth[j].name);if(s>=0.9)p.push([S.youth[i],S.youth[j],s])}return p}
+function dupCard(){const p=dupPairs();return p.length?`<div class=card style="border-left:5px solid #c53030"><h3>Possible duplicate names (${p.length})</h3><div class=mut>These names are 90% or more alike. Remove the extra one. Its attendance, verses and goals are merged into the first name.</div>${p.map(([a,b,s])=>`<div style="padding:8px 0;border-top:1px solid var(--line)"><div>${esc(a.name)} \u2248 ${esc(b.name)} <span class=mut>(${Math.round(s*100)}%)</span></div><button class=sm data-a=mergeY data-id="${b.id}" data-keep="${a.id}" style="margin-top:6px;color:#c53030">Remove \u201c${esc(b.name)}\u201d</button></div>`).join('')}</div>`:''}
+function presentNames(a){const n=a.att.map(id=>(S.youth.find(y=>y.id===id)||{name:'?'}).name).sort((x,y)=>x.localeCompare(y));return 'Present: '+(n.length?n.slice(0,15).map(esc).join(', ')+(n.length>15?', +'+(n.length-15)+' more':''):'nobody recorded')}
+function eaBase(a){const ids=new Set(a.att);return a.cat==='sports'?S.youth.filter(y=>y.team===a.team||ids.has(y.id)):S.youth}
+function editAct(){
+  const a=S.acts.find(x=>x.id===EA);if(!a)return '';
+  const el=[...eaBase(a)].sort((x,y)=>x.name.localeCompare(y.name,undefined,{sensitivity:'base'}));
+  return `<div class=card style="border-left:5px solid ${CATS[a.cat].c}"><h3>Edit: ${CATS[a.cat].n}${a.team?' ('+a.team+')':''}</h3><label>What was done</label><input data-o=H data-f=title value="${esc(Ea.title)}">${Ea.err?`<div class=err style="color:#c53030;font-size:14px;margin-top:4px">${esc(Ea.err)}</div>`:''}<label>Date</label><input type=date data-o=H data-f=date value="${esc(Ea.date)}"><label>Notes</label><textarea data-o=H data-f=notes rows=2>${esc(Ea.notes)}</textarea><label>Find a name</label><input data-q=att value="${esc(AQ)}" placeholder="Type a few letters" autocomplete=off><label>Who attended</label><div class=row style="justify-content:flex-start;gap:8px"><button class=sm data-a=eaAll>Select all</button><button class=sm data-a=eaNone>Clear</button></div>${el.map(y=>`<label class=chk data-nm="${esc(nk(y.name))}" style="${AQ&&!nk(y.name).includes(nk(AQ))?'display:none':''}"><input type=checkbox data-eatt="${y.id}" ${Ea.att.has(y.id)?'checked':''}> ${esc(y.name)}</label>`).join('')}<button data-a=saveAct>Save changes</button><button class=sm data-a=cancelAct style="margin-top:8px">Cancel</button></div>`;
+}
+function ageOf(y){if(!y.dob)return y.age||'';const b=new Date(y.dob),n=new Date();let a=n.getFullYear()-b.getFullYear();const m=n.getMonth()-b.getMonth();if(m<0||(m===0&&n.getDate()<b.getDate()))a--;return isNaN(a)?'':a}
+function editCard(y){return `<div class=card><h3>Edit details</h3><label>Name</label><input data-o=D data-f=name value="${esc(Ef.name)}">${Ef.err?`<div class=err style="color:#c53030;font-size:14px;margin-top:4px">${esc(Ef.err)}</div>`:''}<label>Date of birth</label><input type=date data-o=D data-f=dob value="${esc(Ef.dob)}"><label>Sports team</label><select data-o=D data-f=team>${[['Other / programme member','Other / programme member'],['Netball','Netball'],['Football','Football'],['Under 15 Boys','Under 15 Boys'],['','None']].map(([v,l])=>`<option value="${v}" ${Ef.team===v?'selected':''}>${l}</option>`).join('')}</select><button data-a=saveY>Save changes</button><button class=sm data-a=cancelY style="margin-top:8px">Cancel</button></div>`}
+function actCard(y){const l=S.acts.filter(a=>a.cat!=='sports'||a.team===y.team).sort(byDate).slice(0,30);return `<div class=card><h3>Activities attended</h3><div class=mut>Tick or untick to correct their attendance.</div>${l.map(a=>`<label class=chk><input type=checkbox data-a=togAtt data-id="${a.id}" ${a.att.includes(y.id)?'checked':''}> ${CATS[a.cat].i} ${a.date} \u00b7 ${esc(a.title)}</label>`).join('')||'<div class=mut>No activities yet.</div>'}</div>`}
+const T={youth:100,vEach:10,capital:500000,biz:2,squad:{Football:30,Netball:25,'Under 15 Boys':15},deadline:'2027-07-01'};
+const BS=['Idea','Planning','Running','Profitable'];
+const BZ=()=>S.biz||(S.biz=[]),CP=()=>S.cap||(S.cap=[]);
+const cut=()=>new Date(Date.now()-30*864e5).toISOString().slice(0,10);
+const c100=x=>Math.max(0,Math.min(100,Math.round(x)));
+const fmtK=n=>'MK '+Math.round(n).toLocaleString('en-US');
+const col=p=>LC[p>=80?0:p>=60?1:p>=40?2:3];
+function monthKey(d=today()){return d.slice(0,7)}
+function team(t){
+  const m=monthKey(),ac=S.acts.filter(a=>String(a.date||'').startsWith(m)&&(t==='Under 15 Boys'?a.cat==='spiritual':a.cat==='sports'&&a.team===t));
+  const members=S.youth.filter(y=>y.team===t),sq=members.length;
+  const saturdays=new Set(ac.filter(a=>{const d=new Date(a.date+'T12:00:00');return d.getDay()===6}).map(a=>a.date));
+  const attended=new Set(ac.flatMap(a=>a.att||[]));
+  const matches=ac.filter(a=>a.cat==='sports'&&a.kind==='Match'),wins=matches.filter(a=>a.result==='Won').length;
+  const attendancePct=sq?Math.round(attended.size/sq*100):0;
+  const attendanceTarget=members.filter(y=>new Set(ac.filter(a=>a.att.includes(y.id)&&new Date(a.date+'T12:00:00').getDay()===6).map(a=>a.date)).size>=3).length;
+  const attendanceRate=sq?Math.round(attendanceTarget/sq*100):0;
+  const rd=(S.readiness||(S.readiness={}))[t]||{};
+  const ready=t==='Under 15 Boys'?1:['uniforms','equipment','coach'].filter(k=>rd[k]).length/3;
+  let pct;
+  if(t==='Under 15 Boys') pct=c100(mean([Math.min(sq/15,1),Math.min(attendanceRate/100,1)])*100);
+  else pct=c100(mean([Math.min(sq/T.squad[t],1),Math.min(matches.length/2,1),Math.min(wins/1,1),Math.min(attendanceRate/100,1),ready])*100);
+  return{ac:ac.length,sq,attended:attended.size,attendanceTarget,attendanceRate,matches:matches.length,wins,saturdays:saturdays.size,ready,pct};
+}
+function targets(){
+  const m=monthKey(),registered=S.youth.length;
+  const active=S.youth.filter(y=>S.acts.some(a=>String(a.date||'').startsWith(m)&&(a.att||[]).includes(y.id))).length;
+  const fb=team('Football'),nb=team('Netball'),u15=team('Under 15 Boys');
+  const cap=CP().reduce((s,x)=>s+(+x.amount||0),0),bz=BZ();
+  const pf=bz.filter(b=>b.status==='Profitable').length,rn=bz.filter(b=>b.status==='Running').length;
+  const bp=c100((pf+rn*.5)/T.biz*100),cp=c100(cap/T.capital*100);
+  const vs=S.youth.reduce((s,y)=>s+Math.min(+y.verses||0,T.vEach),0),dn=S.youth.filter(y=>(+y.verses||0)>=T.vEach).length;
+  const teamText=(x,n)=>`${x.sq}/${T.squad[n]} players · ${x.attendanceTarget}/${x.sq||T.squad[n]} attended at least 3 Saturdays · ${x.matches} matches (target 2) · ${x.wins} wins (target 1) this month`;
+  return[
+   {i:'👥',n:'100 registered Foundation members by 1 July 2027',pct:c100(registered/T.youth*100),t:`${registered} registered of ${T.youth}. ${active} members attended at least one activity this month. Attendance is used to identify active members.`},
+   {i:'⚽',n:'Boys football – 30 players',pct:fb.pct,t:`${teamText(fb,'Football')} · readiness: ${Math.round(fb.ready*3)}/3 (uniforms, 2+ footballs, coach).`},
+   {i:'🏀',n:'Ladies netball – 25 players',pct:nb.pct,t:`${teamText(nb,'Netball')} · readiness: ${Math.round(nb.ready*3)}/3 (uniforms, 2+ netballs, coach).`},
+   {i:'🧒',n:'Under-15 boys – at least 15 members',pct:u15.pct,t:`${u15.sq}/15 registered · ${u15.attendanceTarget}/${u15.sq||15} attended at least 3 Saturdays this month. Record Bible stories taught and scripture references in Spiritual Health activities.`},
+   {i:'📖',n:'10 Bible verses memorised per member',pct:c100(dn/Math.max(registered,1)*100),t:`${dn} of ${registered} registered members have reached 10 verses. Track understanding and practical application in individual notes.`},
+   {i:'💼',n:'2 working businesses with MK 500,000 capital',pct:Math.round((bp+cp)/2),t:`${pf} profitable, ${rn} running · capital ${fmtK(cap)} of ${fmtK(T.capital)}`}
+  ];
+}
+function targetsMini(){
+  const t=targets(),o=Math.round(mean(t.map(x=>x.pct)));
+  return `<div class=card><div class=row><h3>\ud83c\udfaf Foundation targets</h3><b>${o}%</b></div><div class=bar><i style="width:${o}%;background:${col(o)}"></i></div>${t.map(x=>`<div class=mut>${x.i} ${x.n}: ${x.pct}%</div>`).join('')}<button data-a=tab data-id=tgt>Open targets</button></div>`;
+}
+function versesCard(y){
+  const v=Math.min(+y.verses||0,T.vEach);
+  return `<div class=card><div class=row><h3>\ud83d\udcd6 Verses memorised</h3><b>${v}/${T.vEach}</b></div><div class=bar><i style="width:${v}%;background:var(--spi)"></i></div><div class=row style="justify-content:flex-start">${[-1,1,5,10].map(d=>`<button class=sm data-a=verse data-id="${y.id}" data-d="${d}">${d>0?'+':''}${d}</button>`).join('')}</div></div>`;
+}
+function tgt(){
+  const t=targets(),o=Math.round(mean(t.map(x=>x.pct))),cap=CP().reduce((s,x)=>s+(+x.amount||0),0);
+  let h=`<div class=card><div class=row><h3>Overall progress</h3><b>${o}%</b></div><div class=bar><i style="width:${o}%;background:${col(o)}"></i></div><div class=mut>Average progress across the six targets below.</div></div>`;
+  h+=t.map(x=>`<div class=card><div class=row><h3>${x.i} ${x.n}</h3><b>${x.pct}%</b></div><div class=bar><i style="width:${x.pct}%;background:${col(x.pct)}"></i></div><div class=mut>${x.t}</div></div>`).join('');
+  h+=`<div class=card><h3>Capital raised (${fmtK(cap)} of ${fmtK(T.capital)})</h3>${CP().map(c=>`<div class=row style="padding:6px 0;border-top:1px solid var(--line)"><div>${fmtK(c.amount)}<div class=mut>${c.date}${c.note?' \u00b7 '+esc(c.note):''}</div></div><button class=sm data-a=delCap data-id="${c.id}">Delete</button></div>`).join('')||'<div class=mut>No capital recorded yet.</div>'}
+  <label>Amount (MWK)</label><input type=number data-o=C data-f=amount value="${esc(Cf.amount)}"><label>Source or note</label><input data-o=C data-f=note value="${esc(Cf.note)}" placeholder="e.g. donation, savings group"><button data-a=addCap>Add capital</button></div>`;
+  h+=`<div class=card><h3>Businesses</h3>${BZ().map(b=>`<div class=row style="padding:6px 0;border-top:1px solid var(--line)"><b>${esc(b.name)}</b><div class=row style="gap:6px"><select data-bz="${b.id}" style="width:auto">${BS.map(s=>`<option ${b.status==s?'selected':''}>${s}</option>`).join('')}</select><button class=sm data-a=delBiz data-id="${b.id}">\u2715</button></div></div>`).join('')||'<div class=mut>No businesses yet. Ideas are under Insights.</div>'}
+  <div class=mut style="margin-top:6px">Profitable counts as working. Running counts as half.</div>
+  <label>Business name</label><input data-o=B data-f=name value="${esc(Bf.name)}"><label>Stage</label><select data-o=B data-f=status>${BS.map(s=>`<option ${Bf.status==s?'selected':''}>${s}</option>`).join('')}</select><button data-a=addBiz>Add business</button></div>`;
+  h+=`<div class=card><h3>Sports team readiness</h3><div class=mut>Tick each item when it is in place. Equipment targets: uniforms for all players and at least two balls per team.</div>${[['Football','Football uniforms for all players','uniforms'],['Football','At least 2 serviceable footballs','equipment'],['Football','At least 1 coach','coach'],['Netball','Netball uniforms for all players','uniforms'],['Netball','At least 2 serviceable netballs','equipment'],['Netball','At least 1 coach','coach']].map(([tm,label,key])=>`<label class=chk><input type=checkbox data-rd="${tm}|${key}" ${(S.readiness&&S.readiness[tm]&&S.readiness[tm][key])?'checked':''}> ${tm}: ${label}</label>`).join('')}</div>`;
+  h+=invCard();
+  const vl=[...S.youth].sort((a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'}));
+  h+=`<div class=card><h3>\ud83d\udcd6 Verses memorised</h3><input data-q=yth placeholder="Search a name" autocomplete=off value="${esc(YQ)}" style="margin:6px 0">${vl.map((y,i)=>`<div data-nm="${esc(nk(y.name))}" style="padding:6px 0;${YQ&&!match(y.name,YQ)?'display:none':''}"><div class=row><span>${i+1}. ${esc(y.name)}</span><span class=mut><input type=number min=0 data-vs="${y.id}" value="${+y.verses||0}" style="width:80px;padding:6px"> / ${T.vEach}</span></div><div class=bar><i style="width:${Math.min(+y.verses||0,T.vEach)}%;background:var(--spi)"></i></div></div>`).join('')||'<div class=mut>Add youth first.</div>'}<div class=mut>Update a youth\u2019s count on their page under Youth.</div></div>`;
+  return h;
+}
+const G=()=>S.goals||(S.goals=[]);
+function goalsCard(y){
+  const gs=G().filter(g=>g.yid===y.id);
+  const sg=Object.keys(CATS).map(k=>{const r=analyse(y,k);return r.level===null?null:{k,t:PATH[k][r.level][0]}}).filter(Boolean).filter(s=>!gs.some(g=>g.text===s.t));
+  return `<div class=card><h3>\ud83c\udfaf Goals</h3>${gs.map(g=>`<div class=row style="padding:6px 0;border-top:1px solid var(--line)"><label class=chk style="margin:0"><input type=checkbox data-a=togGoal data-id="${g.id}" ${g.done?'checked':''}> <span style="${g.done?'text-decoration:line-through;color:var(--mut)':''}">${CATS[g.cat].i} ${esc(g.text)}</span></label><button class=sm data-a=delGoal data-id="${g.id}">\u2715</button></div>`).join('')||'<div class=mut>No goals yet.</div>'}
+  <label>Suggested goals</label>${sg.map(s=>`<div class=row style="padding:6px 0"><span class=mut>${CATS[s.k].i} ${s.t}</span><button class=sm data-a=addSug data-k="${s.k}">Add</button></div>`).join('')||'<div class=mut>Suggestions appear once a programme has 3 activities.</div>'}
+  <label>New goal</label><select data-o=G data-f=cat>${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${Gf.cat==k?'selected':''}>${v.n}</option>`).join('')}</select>
+  <input data-o=G data-f=text value="${esc(Gf.text)}" placeholder="e.g. Attend every session this month" style="margin-top:8px"><button data-a=addGoal>Add goal</button></div>`;
+}
+function repLines(M){
+  const L=[['t','Faith Foundation monthly summary - '+M]];
+  const ac=S.acts.filter(a=>a.date.startsWith(M));
+  L.push(['h','Progress toward targets (as of today)']);targets().forEach(x=>L.push(['p',x.n+': '+x.pct+'% - '+x.t]));
+  L.push(['h','Overview'],['p',ac.length+' activities logged \u00b7 '+S.youth.length+' youth enrolled']);
+  Object.entries(CATS).forEach(([k,v])=>{
+    const a=ac.filter(x=>x.cat===k).sort(byDate);
+    const rs=a.map(x=>{const e=elig(k,x.team).length;return e?x.att.length/e*100:0});
+    L.push(['h',v.n],['p',a.length+' activities \u00b7 average attendance '+(rs.length?Math.round(mean(rs))+'%':'-')]);
+    a.forEach(x=>L.push(['p',x.date+(x.team?' ('+x.team+')':'')+': '+x.title+' - '+x.att.length+' present']));
+  });
+  L.push(['h','Youth attendance this month']);
+  S.youth.forEach(y=>L.push(['p',y.name+': '+Object.entries(CATS).map(([k,v])=>{const rel=ac.filter(a=>a.cat===k&&(k!=='sports'||a.team===y.team));return v.n.split(' ')[0]+' '+rel.filter(a=>a.att.includes(y.id)).length+'/'+rel.length}).join(' \u00b7 ')]));
+  const gd=G().filter(g=>g.done&&(g.doneDate||'').startsWith(M));
+  L.push(['h','Investments this month']);const iv=IV().filter(x=>x.date.startsWith(M));if(iv.length){iv.forEach(x=>L.push(['p',x.date+': '+x.item+' - '+fmtK(x.amount)+' ('+CATS[x.cat].n+')']));L.push(['p','Total: '+fmtK(iv.reduce((s,x)=>s+(+x.amount||0),0))])}else L.push(['p','None recorded this month.']);
+  L.push(['h','Goals achieved']);
+  if(gd.length)gd.forEach(g=>L.push(['p',yname(g.yid)+': '+g.text]));else L.push(['p','None recorded this month.']);
+  L.push(['h','Needs follow-up (current)']);
+  let any=false;
+  S.youth.forEach(y=>Object.keys(CATS).forEach(k=>{const r=analyse(y,k);if(r.level===null)return;if(r.level===3||r.trend<=-20){any=true;L.push(['p',y.name+': '+CATS[k].n+(r.level===3?' (low attendance)':' (dropping)')])}}));
+  if(!any)L.push(['p','No one flagged.']);
+  return L;
+}
+function rep(){
+  const L=repLines(R.m);
+  return `<div class="card noprint"><h3>Monthly summary</h3><label>Month</label><input type=month data-o=R data-f=m value="${R.m}"><button data-a=print>Print</button><button data-a=copy>Copy as text</button></div><div class=card>${L.map(([t,x])=>t==='t'?`<h2 style="margin:0 0 8px">${esc(x)}</h2>`:t==='h'?`<h3 style="margin-top:14px">${esc(x)}</h3>`:`<div class=mut>${esc(x)}</div>`).join('')}</div>`;
+}
+const $=s=>document.querySelector(s);
+const st=t=>{$('#st').textContent=t};
+const elig=(cat,team)=>cat==='sports'?S.youth.filter(y=>y.team===team):S.youth;
+const byDate=(a,b)=>b.date.localeCompare(a.date);
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+const mean=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length):null;
+const fmt=n=>n==null?'–':n.toFixed(1);
+const yname=id=>(S.youth.find(y=>y.id===id)||{name:'(removed)'}).name;
+
+function att(y,cat){const rel=S.acts.filter(a=>a.cat===cat&&(cat!=='sports'||a.team===y.team));return{n:rel.filter(a=>a.att.includes(y.id)).length,t:rel.length}}
+function scores(cat,yid){return S.evals.filter(e=>e.cat===cat&&(!yid||e.yid===yid)).map(e=>+e.score)}
+const LV=['Strong','Growing','Needs support','At risk'];
+const LC=['var(--sp)','var(--pri)','var(--fin)','#c53030'];
+const PATH={
+sports:[['Invite to be team captain or assist the coach','Set a stretch goal, such as a local tournament or trial'],['Add one extra practice a week, ideally with a training buddy','Set a simple personal fitness goal and review it monthly'],['Have a friendly chat to find what is stopping them (transport, chores, kit)','Pair with a teammate who can walk or travel with them'],['Make a personal visit or call from a coach or leader this week','Welcome them back with a low-pressure role, like helping with equipment']],
+spiritual:[['Give a role: lead a devotion, prayer or youth group session','Mentor a younger member'],['Join a small discussion or discipleship group','Take part in a service project to put values into practice'],['Pair with a mentor for regular one-to-one conversations','Use short Bible stories and discussions about everyday choices'],['Arrange a caring visit by a pastor or mentor','Invite them with a friend and keep the first sessions relaxed']],
+financial:[['Help them draft a simple business plan and start small','Invite them to coach peers or share their experience'],['Attend a skills workshop (budgeting, saving, customer service)','Start a savings habit and try a small trial business'],['Run short hands-on sessions to rebuild interest','Pair with a youth who already earns, to learn by watching'],['Talk to find the barrier (time, money, confidence)','Offer one very simple first step, like a savings box or a joint micro-project']]};
+function analyse(y,k){
+  const rel=S.acts.filter(a=>a.cat===k&&(k!=='sports'||a.team===y.team)).sort(byDate);
+  const t=rel.length,n=rel.filter(a=>a.att.includes(y.id)).length;
+  if(t<3)return{t,n,level:null};
+  const rate=n/t*100,rec=rel.slice(0,4),old=rel.slice(4);
+  const rr=rec.filter(a=>a.att.includes(y.id)).length/rec.length*100;
+  const or=old.length?old.filter(a=>a.att.includes(y.id)).length/old.length*100:null;
+  const trend=or==null?0:rr-or,co=mean(scores(k,y.id));
+  const score=Math.round(co==null?rate:.6*rate+.4*co*20);
+  return{t,n,rate,trend,co,score,level:score>=80?0:score>=60?1:score>=40?2:3};
+}
+function insightCard(y,k){
+  const v=CATS[k],r=analyse(y,k);
+  if(r.level===null)return `<div class=card style="border-left:5px solid ${v.c}"><h3>${v.i} ${v.n}</h3><div class=mut>Not enough data yet (${r.n} of ${r.t} sessions). Insights appear after 3 activities.</div></div>`;
+  const nt=[];
+  if(r.rate>=80)nt.push('Strength: very consistent attendance');
+  if(r.trend>=20)nt.push('Strength: attending more in recent sessions');
+  if(r.co!=null&&r.co>=4)nt.push('Strength: strong coach scores');
+  if(r.rate<50)nt.push('Weakness: misses many sessions');
+  if(r.trend<=-20)nt.push('Weakness: attendance is dropping');
+  if(r.co!=null&&r.co<3)nt.push('Weakness: low coach scores');
+  return `<div class=card style="border-left:5px solid ${v.c}"><div class=row><h3>${v.i} ${v.n}</h3><span class=pill style="color:${LC[r.level]}">${LV[r.level]}</span></div>
+  <div class=mut>Score ${r.score}/100 · attended ${r.n} of ${r.t}</div><div class=bar><i style="width:${r.score}%;background:${LC[r.level]}"></i></div>
+  ${nt.map(x=>`<div class=mut>• ${x}</div>`).join('')}
+  <div style="margin-top:8px"><b>Suggested pathway</b></div>${PATH[k][r.level].map(s=>`<div class=mut>→ ${s}</div>`).join('')}</div>`;
+}
+function attention(){
+  const l=[];
+  S.youth.forEach(y=>Object.keys(CATS).forEach(k=>{const r=analyse(y,k);if(r.level===null)return;if(r.level===3)l.push(esc(y.name)+': '+CATS[k].n+' (low attendance)');else if(r.trend<=-20)l.push(esc(y.name)+': '+CATS[k].n+' (dropping)')}));
+  return `<div class=card><h3>Needs follow-up</h3>${l.length?l.map(x=>`<div class=mut>• ${x}</div>`).join(''):'<div class=mut>No one flagged right now.</div>'}</div>`;
+}
+function insights(){
+  if(!S.youth.length)return '<div class=card><div class=mut>Add youth and log activities to see insights.</div></div>';
+  let h='';
+  const rows=Object.keys(CATS).map(k=>({k,m:mean(S.youth.map(y=>analyse(y,k)).filter(r=>r.level!==null).map(r=>r.score))})).filter(x=>x.m!=null).sort((a,b)=>b.m-a.m);
+  if(rows.length)h+=`<div class=card><h3>Programme overview</h3>${rows.map(x=>`<div class=mut>${CATS[x.k].i} ${CATS[x.k].n}: ${Math.round(x.m)}/100</div>`).join('')}<div style="margin-top:6px">Strongest: <b>${CATS[rows[0].k].n}</b>${rows.length>1?` · Needs most support: <b>${CATS[rows[rows.length-1].k].n}</b>`:''}</div></div>`;
+  else h+='<div class=card><div class=mut>Insights appear once each programme has at least 3 activities.</div></div>';
+  h+=attention();
+  h+=`<div class=card><h3>Youth at a glance</h3>${S.youth.map(y=>`<div class=row data-a=openY data-id="${y.id}" style="padding:10px 0;border-top:1px solid var(--line)"><span>${esc(y.name)}</span><span>${Object.keys(CATS).map(k=>{const r=analyse(y,k);return `<span class=mut style="margin-left:8px;${r.level===null?'':'color:'+LC[r.level]}">${CATS[k].i} ${r.level===null?'–':r.score}</span>`}).join('')}</span></div>`).join('')}<div class=mut style="margin-top:8px">Tap a name for strengths, weaknesses and a suggested pathway.</div></div>`;
+  h+=`<div class=card><h3>💼 Business ideas to explore</h3><div class=mut>Baking and catering · vegetable or poultry farming · tailoring and crafts · car or bike washing · phone accessories and repairs · tutoring · recycling · event services. Adapt these to what sells in your area.</div></div>`;
+  h+=`<button data-a=tab data-id=rep>Open monthly summary</button><button class=sm data-a=tab data-id=bk style="margin-top:10px">Backup and restore</button>`;
+  return h;
+}
+
+function persist(){
+  const d=JSON.stringify(S);
+  try{localStorage.setItem('ffTracker',d)}catch(e){}
+  if(ref){try{ref.set(JSON.parse(d)).then(()=>st('Saved'),()=>st('Could not sync. Saved on this device only.'))}catch(e){st('Could not sync. Saved on this device only.')}}
+  else st('Saved on this device only');
+}
+
+function home(){
+  const g=S.youth.filter(y=>y.team==='Netball').length,b=S.youth.filter(y=>y.team==='Football').length,u=S.youth.filter(y=>y.team==='Under 15 Boys').length;
+  let h=targetsMini()+`<div class=card><div class=row><h3>Youth enrolled</h3><b>${S.youth.length}</b></div><div class=mut>Netball: ${g} · Football: ${b} · Under 15 Boys: ${u}</div></div>`;
+  for(const [k,v] of Object.entries(CATS)){
+    const acts=S.acts.filter(a=>a.cat===k);
+    const rates=S.youth.map(y=>att(y,k)).filter(r=>r.t).map(r=>r.n/r.t*100);
+    const ar=mean(rates),sc=mean(S.youth.map(y=>analyse(y,k)).filter(r=>r.level!==null).map(r=>r.score));
+    h+=`<div class=card style="border-left:5px solid ${v.c}"><h3>${v.i} ${v.n}</h3>
+    <div class=stat><div><b>${acts.length}</b><span class=mut>activities</span></div><div><b>${ar==null?'–':Math.round(ar)+'%'}</b><span class=mut>attendance</span></div><div><b>${sc==null?'–':Math.round(sc)}</b><span class=mut>avg score /100</span></div></div>
+    <div class=bar><i style="width:${ar||0}%;background:${v.c}"></i></div><div class=mut>Invested: ${fmtK(IV().filter(x=>x.cat===k).reduce((s,x)=>s+(+x.amount||0),0))}</div></div>`;
+  }
+  h+=attention();
+  h+=ranking();
+  const rec=[...S.acts].sort(byDate).slice(0,4);
+  h+=`<div class=card><h3>Recent activities</h3>${rec.length?rec.map(a=>`<div class=mut>${a.date} · ${CATS[a.cat].n}${a.team?' ('+a.team+')':''}: ${esc(a.title)} · ${a.att.length} present</div>`).join(''):'<div class=mut>Nothing logged yet. Add youth, then log your first activity.</div>'}</div>`;
+  return h;
+}
+
+function acts(){
+  const el=[...(F.all?S.youth:elig(F.cat,F.team))].sort((a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'}));
+  let h=pmsg()+editAct()+`<div class=card><h3>Log an activity</h3><label class=chk><input type=checkbox data-a=togAll ${F.all?'checked':''}> Mark attendance in all three programmes at once</label><div style="display:${F.all?'none':'block'}">
+  <label>Programme</label><select data-o=F data-f=cat>${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${F.cat==k?'selected':''}>${v.n}</option>`).join('')}</select>
+  ${F.cat=='sports'?`<label>Team</label><select data-o=F data-f=team>${['Netball','Football','Under 15 Boys'].map(t=>`<option ${F.team==t?'selected':''}>${t}</option>`).join('')}</select><label>Session type</label><select data-o=F data-f=kind><option ${F.kind==='Training'?'selected':''}>Training</option><option ${F.kind==='Match'?'selected':''}>Match</option></select>${F.kind==='Match'?`<label>Match result</label><select data-o=F data-f=result><option value='' ${!F.result?'selected':''}>Select result</option><option ${F.result==='Won'?'selected':''}>Won</option><option ${F.result==='Lost'?'selected':''}>Lost</option><option ${F.result==='Draw'?'selected':''}>Draw</option></select>`:''}`:''}${F.cat==='spiritual'?`<label>Bible story / lesson taught (optional)</label><input data-o=F data-f=story value="${esc(F.story)}" placeholder="e.g. Naaman and the servant girl"><label>Scripture reference</label><input data-o=F data-f=scripture value="${esc(F.scripture)}" placeholder="e.g. 2 Kings 5:1-14">`:''}
+  </div><label>Date</label><input type=date data-o=F data-f=date value="${F.date}">
+  <label>What was done</label><input data-o=F data-f=title value="${esc(F.title)}" placeholder="e.g. Saturday training, Bible study, savings workshop">
+  <label>Notes</label><textarea data-o=F data-f=notes rows=2>${esc(F.notes)}</textarea>
+  <label>Photos (optional)</label>${thumbs(Fp,'new')}${photoBtns('')}<label>Find a name</label><input data-q=att value="${esc(AQ)}" placeholder="Type a few letters" autocomplete=off><label>Who attended</label><div class=row style="justify-content:flex-start;gap:8px"><button class=sm data-a=attAll>Select all</button><button class=sm data-a=attNone>Clear</button></div>${el.length?el.map(y=>`<label class=chk data-nm="${esc(nk(y.name))}" style="${AQ&&!nk(y.name).includes(nk(AQ))?'display:none':''}"><input type=checkbox data-att="${y.id}" ${F.att.has(y.id)?'checked':''}> ${esc(y.name)}</label>`).join(''):'<div class=mut>No youth in this group yet. Add them under Youth.</div>'}
+  <button data-a=addAct>Save activity</button></div>`;
+  const list=[...S.acts].sort(byDate);
+  h+=`<div class=card><h3>All activities (${list.length})</h3>${list.map(a=>`<div class=row style="padding:8px 0;border-top:1px solid var(--line)"><div><b>${esc(a.title)}</b><div class=mut>${a.date} · ${CATS[a.cat].n}${a.team?' · '+a.team:''}${a.kind==='Match'?' · Match: '+(a.result||'result not set'):''} · ${a.att.length} present${a.story?'<br>Bible story: '+esc(a.story):''}${a.scripture?'<br>Scripture: '+esc(a.scripture):''}${a.notes?'<br>'+esc(a.notes):''}</div></div><div style="display:flex;gap:6px"><button class=sm data-a=editAct data-id="${a.id}">Edit</button><button class=sm data-a=delAct data-id="${a.id}">Delete</button></div></div><div class=mut style="padding-bottom:4px">${presentNames(a)}</div><div style="padding-bottom:10px">${thumbs(a.photos||[],a.id)}${photoBtns(a.id)}</div>`).join('')||'<div class=mut>None yet.</div>'}</div>`;
+  return h;
+}
+
+function youth(){
+  if(sel){
+    const y=S.youth.find(x=>x.id===sel);
+    if(!y){sel=null;return youth()}
+    let h=`<button class=sm data-a=back>← All youth</button><div class=card><h3>${esc(y.name)}</h3><div class=mut>${ageOf(y)!==''?'Age '+ageOf(y)+(y.dob?' (born '+y.dob+')':'')+' \u00b7 ':''}${y.team||'No team'}</div><button class=sm data-a=editY style="margin-top:8px">Edit details</button><button class=sm data-a=delY data-id="${y.id}" style="margin:8px 0 0 8px;color:#c53030">Delete member</button></div>${ED===y.id?editCard(y):''}`;
+    for(const [k,v] of Object.entries(CATS)){
+      const a=att(y,k),sc=scores(k,y.id),last=S.evals.filter(e=>e.yid===y.id&&e.cat===k).sort(byDate)[0];
+      h+=insightCard(y,k);continue;
+      h+=`<div class=card style="border-left:5px solid ${v.c}"><h3>${v.i} ${v.n}</h3>
+      <div class=mut>Attendance: ${a.n} of ${a.t} (${pct(a.n,a.t)}%)</div><div class=bar><i style="width:${pct(a.n,a.t)}%;background:${v.c}"></i></div>
+      <div class=mut>Average score: ${fmt(mean(sc))} / 5 · ${sc.length} evaluation${sc.length==1?'':'s'}</div>
+      ${last?`<div class=mut>Latest (${last.date}): ${SCORES[last.score-1]}${last.note?' – '+esc(last.note):''}</div>`:''}</div>`;
+    }
+    return h+versesCard(y)+goalsCard(y)+actCard(y)+`<button class=sm data-a=delY data-id="${y.id}" style="margin-top:12px">Remove this youth</button>`;
+  }
+  let h=dupCard()+`<div class=card><h3>Add a youth</h3>
+  <label>Name</label><input data-o=Y data-f=name autocomplete=off value="${esc(Y.name)}"><div id=sim class=mut></div>${Y.err?`<div class=err style="color:#c53030;font-size:14px;margin-top:4px">${esc(Y.err)}</div>`:''}
+  <label>Date of birth</label><input type=date data-o=Y data-f=dob value="${esc(Y.dob)}">
+  <label>Sports team</label><select data-o=Y data-f=team>${['Other / programme member','Netball','Football','Under 15 Boys'].map(t=>`<option ${Y.team==t?'selected':''}>${t}</option>`).join('')}</select>
+  <button data-a=addY>Add youth</button></div>`;
+  h+=`<div class=card><h3>Youth (${S.youth.length})</h3><input data-q=yth placeholder="Search a name" autocomplete=off value="${esc(YQ)}" style="margin-bottom:8px">${S.youth.map(y=>`<div class=row data-a=openY data-id="${y.id}" data-nm="${esc(nk(y.name))}" style="padding:10px 0;border-top:1px solid var(--line);${YQ&&!match(y.name,YQ)?'display:none':''}"><span>${esc(y.name)}${ageOf(y)!==''?' <span class=mut>('+ageOf(y)+')</span>':''}<div class=mut>\ud83d\udcd6 ${+y.verses||0} verses \u00b7 ${attPct(y)} attendance</div></span><span class=pill style="color:${y.team=='Netball'?'var(--spi)':'var(--sp)'}">${y.team||'No team'}</span></div>`).join('')||'<div class=mut>No youth yet.</div>'}<div class=mut style="margin-top:8px">Tap a name to see progress.</div></div>`;
+  return h;
+}
+
+function evalv(){
+  if(!E.yid&&S.youth[0])E.yid=S.youth[0].id;
+  let h=`<div class=card><h3>Coach notes (optional)</h3><div class=mut>Scores are worked out automatically from attendance. Adding a coach score here makes them more accurate.</div>
+  <label>Youth</label><select data-o=E data-f=yid>${S.youth.map(y=>`<option value="${y.id}" ${E.yid==y.id?'selected':''}>${esc(y.name)}</option>`).join('')}</select>
+  <label>Programme</label><select data-o=E data-f=cat>${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${E.cat==k?'selected':''}>${v.n}</option>`).join('')}</select>
+  <label>Date</label><input type=date data-o=E data-f=date value="${E.date}">
+  <label>Score</label><select data-o=E data-f=score>${SCORES.map((s,i)=>`<option value="${i+1}" ${E.score==i+1?'selected':''}>${s}</option>`).join('')}</select>
+  <label>Comment</label><textarea data-o=E data-f=note rows=2>${esc(E.note)}</textarea>
+  <button data-a=addEv>Save evaluation</button></div>`;
+  const l=[...S.evals].sort(byDate).slice(0,20);
+  h+=`<div class=card><h3>Recent evaluations</h3>${l.map(e=>`<div class=row style="padding:8px 0;border-top:1px solid var(--line)"><div><b>${esc(yname(e.yid))}</b> · ${CATS[e.cat].n}<div class=mut>${e.date} · ${SCORES[e.score-1]}${e.note?'<br>'+esc(e.note):''}</div></div><button class=sm data-a=delEv data-id="${e.id}">Delete</button></div>`).join('')||'<div class=mut>None yet.</div>'}</div>`;
+  return h;
+}
+
+function progressPage(){
+  const m=monthKey(),registered=S.youth.length;
+  const active=S.youth.filter(y=>S.acts.some(a=>String(a.date||'').startsWith(m)&&(a.att||[]).includes(y.id))).length;
+  const pct=(n,d)=>d?c100(n/d*100):0;
+  const bar=(label,n,d,unit='')=>{const p=pct(n,d);return `<div class=pg-row><div class=row><span>${label}</span><b>${n}${unit} / ${d}${unit} · ${p}%</b></div><div class=pg-bar><i style="width:${p}%;background:${col(p)}"></i></div></div>`};
+  const teams=[['Football','Boys’ Football',team('Football'),30],['Netball','Ladies’ Netball',team('Netball'),25],['Under 15 Boys','Under-15 Boys',team('Under 15 Boys'),15]];
+  const verses=S.youth.reduce((n,y)=>n+Math.min(+y.verses||0,T.vEach),0),verseMax=registered*T.vEach;
+  const complete=S.youth.filter(y=>(+y.verses||0)>=T.vEach).length;
+  const stories=S.acts.filter(a=>a.cat==='spiritual'&&(a.story||'').trim()).length;
+  const bibleActs=S.acts.filter(a=>a.cat==='spiritual');
+  const sportsActs=S.acts.filter(a=>a.cat==='sports'&&String(a.date||'').startsWith(m));
+  let h=`<div class=card><div class=row><h3>Foundation at a glance · ${m}</h3><span class=pill>Live figures</span></div><div class=pg-grid>
+   <div class=pg-kpi><span class=pg-sub>Registered members</span><b>${registered}</b><span class=pg-sub>Target: 100 by 1 July 2027</span></div>
+   <div class=pg-kpi><span class=pg-sub>Active this month</span><b>${active}</b><span class=pg-sub>Attended at least one recorded activity</span></div>
+   <div class=pg-kpi><span class=pg-sub>Sports matches this month</span><b>${sportsActs.filter(a=>a.kind==='Match').length}</b><span class=pg-sub>Across both adult teams</span></div>
+   <div class=pg-kpi><span class=pg-sub>Bible stories recorded</span><b>${stories}</b><span class=pg-sub>${bibleActs.length} spiritual activities recorded overall</span></div>
+  </div>${bar('Foundation membership',registered,100,' members')}</div>`;
+  h+=`<div class=card><h3>Membership progress</h3>${bar('Registered members',registered,100,'')}${bar('Active members this month',active,registered,'')}
+  <div class=pg-sub>Active means a registered member attended at least one activity during the selected calendar month. Members are counted once, even if they attended several activities.</div></div>`;
+  h+=`<div class="pg-section"><h3>Team progress</h3><div class="pg-grid">`;
+  teams.forEach(([key,label,x,target])=>{
+    h+=`<div class="card pg-team"><h3>${label}</h3><div class=row><b>${x.pct}% overall progress</b><span class=pill>${x.sq}/${target} players</span></div><div class=pg-bar><i style="width:${x.pct}%;background:${col(x.pct)}"></i></div>
+    ${bar('Players',x.sq,target)}${bar('Players attending 3+ Saturdays',x.attendanceTarget,x.sq||target)}
+    ${key!=='Under 15 Boys'?bar('Matches played',x.matches,2):`<div class=pg-sub>Attendance and participation focus; no match quota set for this group.</div>`}
+    ${key!=='Under 15 Boys'?bar('Matches won',x.wins,1):''}
+    ${key!=='Under 15 Boys'?`<div class="pg-sub">Equipment and coach readiness: ${Math.round(x.ready*3)}/3 items in place.</div>`:''}
+    </div>`;
+  });
+  h+=`</div></div>`;
+  h+=`<div class=card><h3>Spiritual development</h3><div class=pg-grid><div class=pg-kpi><span class=pg-sub>Members reaching 10 verses</span><b>${complete}/${registered}</b><span class=pg-sub>${pct(complete,registered)}% of registered members</span></div><div class=pg-kpi><span class=pg-sub>Total verse progress</span><b>${verses}/${verseMax||0}</b><span class=pg-sub>Maximum 10 per registered member</span></div><div class=pg-kpi><span class=pg-sub>Bible stories recorded</span><b>${stories}</b><span class=pg-sub>Activities with a story title entered</span></div></div>${bar('Members who have reached 10 verses',complete,registered)}${bar('Verse memorisation progress',verses,verseMax||1,' verses')}<div class=pg-sub>Record the story title and scripture reference in each Spiritual Health activity. Understanding and practical application can be noted in individual coach notes.</div></div>`;
+  h+=`<div class=card><h3>Monthly activity snapshot</h3><div class=pg-grid>${Object.entries(CATS).map(([k,v])=>{const n=S.acts.filter(a=>String(a.date||'').startsWith(m)&&a.cat===k).length;return `<div class=pg-kpi><span class="pg-sub">${v.i} ${v.n}</span><b>${n}</b><span class="pg-sub">activities this month</span></div>`}).join('')}</div><div class="pg-sub">Charts update from the records saved in this app. Empty or unrecorded activities will not be counted.</div></div>`;
+  return h;
+}
+
+const V={home,progress:progressPage,acts,youth,ins:insights,eval:evalv,rep,tgt,bk};
+const NAV=[['home','⌂','Dashboard'],['progress','▥','Progress'],['youth','♙','Youth'],['acts','▣','Programmes'],['tgt','◎','Targets'],['ins','◷','Insights'],['eval','✎','Coach notes'],['rep','▤','Reports'],['bk','⇧','Backup & restore']];
+const PAGE={home:['Dashboard','A snapshot of youth participation and Foundation progress.'],progress:['Visual progress','Live graphical progress across membership, sports, attendance and spiritual development.'],youth:['Youth management','Register young people and follow their individual development.'],acts:['Programme management','Record sports, Bible study, spiritual and financial development activities.'],tgt:['Foundation targets','Monitor progress against Foundation goals.'],ins:['Insights','Review participation, development patterns and follow-up needs.'],eval:['Coach notes','Record observations and individual evaluations.'],rep:['Reports','Prepare a monthly summary of Foundation activities.'],bk:['Backup & restore','Protect your records by exporting and safely restoring your data.']};
+let moreOpen=false;
+function navButton([k,ic,label]){return `<button data-a=tab data-id="${k}" class="${view===k?'on':''}"><span class=ni>${ic}</span><span>${label}</span></button>`}
+function render(){
+  const p=PAGE[view]||PAGE.home;
+  $('#app').innerHTML=`<div class=pageintro><h2>${p[0]}</h2><p>${p[1]}</p></div>`+modeBanner()+V[view]();loadPics();
+  $('#side').innerHTML=`<div class=navlabel>Workspace</div>${NAV.slice(0,6).map(navButton).join('')}<div class=navlabel style="margin-top:18px">Administration</div>${NAV.slice(6).map(navButton).join('')}`;
+  const primary=[NAV[0],NAV[1],NAV[2],NAV[4]];
+  $('#nav').innerHTML=primary.map(navButton).join('')+`<button class="more ${moreOpen?'on':''}" data-a=more><span class=ni>☰</span><span>More</span></button>${moreOpen?`<div class=moremenu>${NAV.filter(x=>!primary.includes(x)).map(navButton).join('')}</div>`:''}`;
+}
+
+document.addEventListener('input',e=>{
+  const t=e.target,o=O[t.dataset.o];
+  if(t.dataset.eatt){t.checked?Ea.att.add(t.dataset.eatt):Ea.att.delete(t.dataset.eatt);return}
+  if(t.dataset.q==='yth'){YQ=t.value;document.querySelectorAll('[data-nm]').forEach(l=>{if(l.tagName==='LABEL')return;l.style.display=match(l.getAttribute('data-nm'),YQ)?'':'none'});return}
+  if(t.dataset.q==='att'){AQ=t.value;const q=nk(AQ);document.querySelectorAll('label[data-nm]').forEach(l=>{l.style.display=(!q||l.getAttribute('data-nm').includes(q))?'':'none'});return}
+  if(t.type==='file'){pick(t);return}
+  if(t.dataset.o==='R'){if(t.value){R.m=t.value;render()}return}
+  if(t.dataset.bz){const b=BZ().find(x=>x.id===t.dataset.bz);if(b){b.status=t.value;persist();render()}return}
+  if(t.dataset.rd){const [tm,key]=t.dataset.rd.split('|');S.readiness=S.readiness||{};S.readiness[tm]=S.readiness[tm]||{};S.readiness[tm][key]=t.checked;persist();render();return}
+  if(t.dataset.vs){const y=S.youth.find(x=>x.id===t.dataset.vs);if(y){y.verses=Math.max(0,Math.min(1000,Math.floor(+t.value||0)));clearTimeout(window.__vt);window.__vt=setTimeout(persist,700)}return}
+  if(o&&t.dataset.f){o[t.dataset.f]=t.value;if(o===Y&&t.dataset.f==='name'){const q=nk(t.value),s=q.length>=2?S.youth.filter(y=>match(y.name,t.value)||sim(y.name,t.value)>=0.8).slice(0,5).map(y=>y.name+(sim(y.name,t.value)>=0.9?' (too similar)':'')):[];const e2=document.querySelector('#sim');if(e2)e2.textContent=s.length?'Already in the list: '+s.join(', '):''}if(o.err){o.err='';const ex=document.querySelector('.err');if(ex&&ex.style)ex.style.display='none'}if(t.tagName==='SELECT'&&['cat','team','kind'].includes(t.dataset.f)&&t.dataset.o==='F'){F.att=new Set();render()}}
+  else if(t.dataset.att){t.checked?F.att.add(t.dataset.att):F.att.delete(t.dataset.att)}
+});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-a]');if(!t)return;
+  const a=t.dataset.a,id=t.dataset.id;
+  const DEL={delAct:'Delete this activity?',delEv:'Delete this evaluation?',delCap:'Delete this capital entry?',delBiz:'Remove this business?',delGoal:'Delete this goal?',delY:'Delete this member and all their records?',bkrestore:'Replace the data on this screen with the backup?',delInv:'Delete this investment?',mergeY:'Remove this duplicate name? Its records are merged into the other name.'};
+  if(DEL[a]&&!window.__okd){ask(DEL[a],()=>{window.__okd=true;try{t.click()}finally{window.__okd=false}});return}
+  if(a==='more'){moreOpen=!moreOpen;render();return}
+  if(a==='tab'){view=id;sel=null;moreOpen=false}
+  else if(a==='openY'){view='youth';sel=id}
+  else if(a==='back'){sel=null}
+  else if(a==='addAct'){
+    if(!F.title.trim())return alert('Please say what was done.');
+    if(!F.all&&F.cat==='sports'&&F.kind==='Match'&&!F.result)return alert('Please select the match result.');
+    if(F.all){const bs={date:F.date,title:F.title.trim(),notes:F.notes.trim(),photos:[...Fp]},ids=[...F.att];['Netball','Football','Under 15 Boys'].forEach(tm=>{const m=ids.filter(i=>(S.youth.find(y=>y.id===i)||{}).team===tm);if(m.length)S.acts.push({id:uid(),cat:'sports',team:tm,...bs,att:m})});['spiritual','financial'].forEach(k=>S.acts.push({id:uid(),cat:k,team:null,...bs,att:[...ids]}))}else S.acts.push({id:uid(),cat:F.cat,team:F.cat==='sports'?F.team:null,date:F.date,title:F.title.trim(),notes:F.notes.trim(),att:[...F.att],photos:[...Fp],kind:F.cat==='sports'?F.kind:null,result:F.cat==='sports'&&F.kind==='Match'?F.result:null,story:F.cat==='spiritual'?F.story:'',scripture:F.cat==='spiritual'?F.scripture:''});
+    F.title='';F.notes='';F.story='';F.scripture='';F.result='';F.kind='Training';F.att=new Set();Fp.length=0;persist();
+  }
+  else if(a==='delAct'){if(confirm('Delete this activity?')){S.acts=S.acts.filter(x=>x.id!==id);persist()}}
+  else if(a==='addY'){
+    const nm=Y.name.trim().replace(/\s+/g,' ');if(!nm){Y.err='Please enter a name.';return render()}const dm=S.youth.find(y=>sim(y.name,nm)>=0.9);if(dm){Y.err='"'+nm+'" is too similar to "'+dm.name+'", which is already in the list. Names must be different.';return render()}if(false){Y.err='A member named "'+nm+'" already exists. Names must be different.';return render()}Y.err='';
+    S.youth.push({id:uid(),name:nm,dob:Y.dob,team:Y.team});Y.name='';Y.dob='';persist();
+  }
+  else if(a==='delY'){if(confirm('Remove this youth and their evaluations?')){S.youth=S.youth.filter(x=>x.id!==id);S.evals=S.evals.filter(x=>x.yid!==id);S.goals=G().filter(x=>x.yid!==id);S.acts.forEach(x=>x.att=x.att.filter(i=>i!==id));sel=null;persist()}}
+  else if(a==='addEv'){
+    if(!E.yid)return alert('Add a youth first.');
+    S.evals.push({id:uid(),yid:E.yid,cat:E.cat,date:E.date,score:E.score,note:E.note.trim()});E.note='';persist();
+  }
+  else if(a==='delEv'){if(confirm('Delete this evaluation?')){S.evals=S.evals.filter(x=>x.id!==id);persist()}}
+  else if(a==='addGoal'){if(!Gf.text.trim())return alert('Please write the goal.');G().push({id:uid(),yid:sel,cat:Gf.cat,text:Gf.text.trim(),done:false,date:today()});Gf.text='';persist()}
+  else if(a==='togGoal'){const g=G().find(x=>x.id===id);if(g){g.done=!g.done;g.doneDate=g.done?today():null;persist()}}
+  else if(a==='delGoal'){S.goals=G().filter(x=>x.id!==id);persist()}
+  else if(a==='verse'){const y=S.youth.find(x=>x.id===id);if(y){y.verses=Math.max(0,Math.min(1000,(+y.verses||0)+(+t.dataset.d)));persist()}}
+  else if(a==='addBiz'){if(!Bf.name.trim())return alert('Please enter the business name.');BZ().push({id:uid(),name:Bf.name.trim(),status:Bf.status,date:today()});Bf.name='';persist()}
+  else if(a==='delBiz'){if(confirm('Remove this business?')){S.biz=BZ().filter(x=>x.id!==id);persist()}}
+  else if(a==='addCap'){const n=+Cf.amount;if(!(n>0))return alert('Enter an amount in MWK.');CP().push({id:uid(),date:today(),amount:n,note:Cf.note.trim()});Cf.amount='';Cf.note='';persist()}
+  else if(a==='delCap'){if(confirm('Delete this capital entry?')){S.cap=CP().filter(x=>x.id!==id);persist()}}
+  else if(a==='bkcopy'){const tx=JSON.stringify(S),sel2=()=>{const e2=document.querySelector('#bkout');if(e2&&e2.select)e2.select();st('Select all and copy the text above')};try{navigator.clipboard.writeText(tx).then(()=>st('Backup copied'),sel2)}catch(err){sel2()}}
+  else if(a==='bkrestore'){try{const d=JSON.parse(Kf.text);if(!d||!Array.isArray(d.youth)||!Array.isArray(d.acts))throw 0;S={youth:d.youth,acts:d.acts,evals:d.evals||[],goals:d.goals||[],biz:d.biz||[],cap:d.cap||[],inv:d.inv||[]};Kf.text='';Kf.err='';persist();st('Data restored')}catch(err){Kf.err='That text is not a valid backup. Paste the whole backup text.'}}
+  else if(a==='viewPh'){showPhoto(id,t.dataset.act)}
+  else if(a==='editAct'){const x=S.acts.find(z=>z.id===id);if(x){EA=id;Ea.title=x.title;Ea.date=x.date;Ea.notes=x.notes||'';Ea.att=new Set(x.att);Ea.err='';try{window.scrollTo(0,0)}catch(err){}}}
+  else if(a==='cancelAct'){EA=null}
+  else if(a==='eaAll'){const x=S.acts.find(z=>z.id===EA);if(x)Ea.att=new Set(eaBase(x).map(y=>y.id))}
+  else if(a==='eaNone'){Ea.att=new Set()}
+  else if(a==='saveAct'){const x=S.acts.find(z=>z.id===EA);if(x){if(!Ea.title.trim()){Ea.err='Please say what was done.';return render()}x.title=Ea.title.trim();x.date=Ea.date||x.date;x.notes=Ea.notes.trim();x.att=[...Ea.att];EA=null;persist();st('Changes saved')}}
+  else if(a==='mergeY'){const keep=t.dataset.keep,dup=id,ky=S.youth.find(x=>x.id===keep),dy=S.youth.find(x=>x.id===dup);if(ky&&dy){S.acts.forEach(x=>{if(x.att.includes(dup)){x.att=x.att.filter(i=>i!==dup);if(!x.att.includes(keep))x.att.push(keep)}});S.evals.forEach(x=>{if(x.yid===dup)x.yid=keep});G().forEach(x=>{if(x.yid===dup)x.yid=keep});ky.verses=Math.max(+ky.verses||0,+dy.verses||0);if(!ky.dob&&dy.dob)ky.dob=dy.dob;S.youth=S.youth.filter(x=>x.id!==dup);persist()}}
+  else if(a==='togAll'){F.all=!F.all;F.att=new Set()}
+  else if(a==='addInv'){if(!Iv.item.trim()||!(+Iv.amount>0)){Iv.err='Enter what was invested in and the amount.';return render()}IV().push({id:uid(),date:Iv.date,item:Iv.item.trim(),amount:+Iv.amount,cat:Iv.cat});Iv.item='';Iv.amount='';Iv.err='';persist()}
+  else if(a==='delInv'){S.inv=IV().filter(x=>x.id!==id);persist()}
+  else if(a==='attAll'){F.att=new Set((F.all?S.youth:elig(F.cat,F.team)).map(y=>y.id))}
+  else if(a==='attNone'){F.att=new Set()}
+  else if(a==='editY'){const y=S.youth.find(x=>x.id===sel);if(y){ED=y.id;Ef.name=y.name;Ef.dob=y.dob||'';Ef.team=y.team||'';Ef.err=''}}
+  else if(a==='cancelY'){ED=null}
+  else if(a==='saveY'){const y=S.youth.find(x=>x.id===sel);if(y){const nm=Ef.name.trim().replace(/\s+/g,' ');if(!nm){Ef.err='Please enter a name.';return render()}const dm=S.youth.find(o=>o.id!==y.id&&sim(o.name,nm)>=0.9);if(dm){Ef.err='"'+nm+'" is too similar to "'+dm.name+'", which is already in the list. Names must be different.';return render()}if(false){Ef.err='A member named "'+nm+'" already exists. Names must be different.';return render()}Ef.err='';y.name=nm;y.dob=Ef.dob;y.team=Ef.team;ED=null;persist()}}
+  else if(a==='togAtt'){const ac=S.acts.find(x=>x.id===id);if(ac){const i=ac.att.indexOf(sel);if(i<0)ac.att.push(sel);else ac.att.splice(i,1);persist()}}
+  else if(a==='addSug'){const y=S.youth.find(x=>x.id===sel),k=t.dataset.k,r=y&&analyse(y,k);if(r&&r.level!==null){G().push({id:uid(),yid:sel,cat:k,text:PATH[k][r.level][0],done:false,date:today()});persist()}}
+  else if(a==='print'){try{window.print()}catch(err){alert('Printing is not available here. Use Copy as text instead.')}}
+  else if(a==='copy'){const tx=repLines(R.m).map(l=>l[1]).join('\n');try{navigator.clipboard.writeText(tx).then(()=>st('Summary copied'),()=>alert(tx))}catch(err){alert(tx)}}
+  render();
+});
+
+try{const l=JSON.parse(localStorage.getItem('ffTracker')||'null');if(l&&l.youth)S=l}catch(e){}
+render();
+(async()=>{
+  try{
+    const db=window.claude&&await window.claude.use('db');
+    if(!db){MODE='local';st('Saved on this device only');render();return}
+    DB=db;loadPics();ref=db.doc('foundation/data');
+    const timer=setTimeout(()=>st('Shared data can’t be reached yet. Showing what is saved on this device.'),10000);
+    ref.onSnapshot(snap=>{
+      clearTimeout(timer);MODE='shared';if(snap.metadata&&snap.metadata.hasPendingWrites)return;
+      clearTimeout(timer);
+      const d=typeof snap.data==='function'?snap.data():snap.data;
+      if(snap.exists&&d&&d.youth){S=JSON.parse(JSON.stringify(d));st('Up to date');const ae=document.activeElement;if(!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))render()}
+      else st('Ready');
+    },()=>{clearTimeout(timer);st('Could not load shared data.')});
+  }catch(e){st('Saved on this device only')}
+})();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
