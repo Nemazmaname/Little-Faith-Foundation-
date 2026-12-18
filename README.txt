@@ -23,3 +23,5 @@ New in this revision:
 - Shows live membership, active attendance, team roster, monthly attendance, match and win progress, spiritual development, verse memorisation and monthly activity counts.
 - Progress figures are calculated from records in the app; no sample achievement data has been added.
 - Team and Foundation membership totals overlap: players are also Foundation members and must not be added together.
+
+PWA installability fix: manifest uses project-relative GitHub Pages paths and includes 192px and 512px PNG icons. Replace repository files with this package contents.
